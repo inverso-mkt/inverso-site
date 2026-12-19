@@ -15,6 +15,7 @@
 
 import { substack } from './substack.js';
 import { depoimentos } from './depoimentos.js';
+import { medicao } from './medicao.js';
 
 const MAX_BODY = 20000;
 const LIMITS = { nome: 120, email: 254, whatsapp: 40, area: 60, origem: 40, mensagem: 4000 };
@@ -140,6 +141,8 @@ async function contato(request, env, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const m = await medicao(request, env, url);
+    if (m) return m;
     if (url.pathname === '/api/substack') {
       if (request.method !== 'GET') return new Response('Método não permitido', { status: 405, headers: { Allow: 'GET' } });
       return substack(request, env, url, ctx);
