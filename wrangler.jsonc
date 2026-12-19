@@ -16,5 +16,7 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "inverso-site" }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Prévias por branch e PR (o Workers Builds usa "npx wrangler preview" fora da main; com D1 sem id isso precisa estar declarado).
+  "previews": {}
 }
